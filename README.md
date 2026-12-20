@@ -28,3 +28,5 @@ cd teams-meet-chat-agent-skills
 - [`data/research_catalogs/teams-meet-chat-agent-skills_youtube_catalog.csv`](data/research_catalogs/teams-meet-chat-agent-skills_youtube_catalog.csv) (`121` videos)
 
 MIT License © 2026 **Husam Jad** · `husam.jad@outlook.com`
+
+> **Guide PDF (EN + AR RTL):** [`docs/teams-meet-chat-agent-skills_Guide.pdf`](docs/teams-meet-chat-agent-skills_Guide.pdf)
