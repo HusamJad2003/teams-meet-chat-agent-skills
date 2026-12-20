@@ -1,0 +1,70 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "body": [
+    {
+      "type": "Container",
+      "style": "emphasis",
+      "bleed": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Operations Alert — {{STATUS_BADGE}}",
+          "weight": "Bolder",
+          "size": "Medium",
+          "color": "Accent",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "{{ALERT_TITLE}}",
+          "weight": "Bolder",
+          "size": "Large",
+          "spacing": "Small",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "{{ALERT_SUMMARY}}",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Medium",
+      "facts": [
+        {
+          "title": "System",
+          "value": "{{SYSTEM_NAME}}"
+        },
+        {
+          "title": "Severity",
+          "value": "{{SEVERITY}}"
+        },
+        {
+          "title": "Owner",
+          "value": "{{OWNER_NAME}}"
+        },
+        {
+          "title": "Timestamp (UTC)",
+          "value": "{{TIMESTAMP_UTC}}"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open Record",
+      "url": "{{ACTION_URL}}"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Runbook",
+      "url": "{{RUNBOOK_URL}}"
+    }
+  ]
+}

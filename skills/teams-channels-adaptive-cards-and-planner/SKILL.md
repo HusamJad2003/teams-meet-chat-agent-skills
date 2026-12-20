@@ -1,15 +1,22 @@
 ---
 name: teams-channels-adaptive-cards-and-planner
-description: Teams Channels, Adaptive Cards v1.4 JSON webhooks, Planner integration & meeting recap action tables.
+description: Microsoft Teams channels, Workflows webhooks, Adaptive Cards v1.4, and Planner sync.
 ---
 
-# teams-channels-adaptive-cards-and-planner *(v1.0.0 — Experimental)*
+# teams-channels-adaptive-cards-and-planner *(v1.1.0 — Experimental)*
 
-Teams Channels, Adaptive Cards v1.4 JSON webhooks, Planner integration & meeting recap action tables.
+Design **Microsoft Teams** channel architecture, **Power Automate Workflows** webhooks (replacing retired Office 365 Connectors!), **Adaptive Cards v1.4**, and **New Planner** task boards.
 
-## Core Dual-Platform Rules (Microsoft ↔ Google)
-Always wrap webhooks in exponential backoff (`2s -> 8s -> 30s` on `429`/`5xx`), never hardcode webhook URLs, and audit SharePoint/Drive ACL permissions before sharing bot links.
+## When to Use
+- Automated alert cards, approval flows, project channels backed by SharePoint/Planner, or legacy Connector migrations.
 
-## Official References & Siblings
-- [playbook-and-videos.md](./references/playbook-and-videos.md)
-- Ecosystem Index: [`../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
+## Hard Engineering & Security Guards
+- **ALWAYS** target **Power Automate Workflows** (*Post to a channel when a webhook request is received*) — legacy **Office 365 Incoming Webhooks / Connectors** are **deprecated/retiring**!
+- **ALWAYS** keep Adaptive Card payloads **`<= 28 KB`**, pin schema **`version: "1.4"`** (widest M365 Desktop + Mobile + Web support), set `wrap: true` on `TextBlock` elements, and validate `Action.OpenUrl` links use `https://`.
+- **ALWAYS** audit SharePoint/Files tab permissions before posting sensitive links, and wrap outbound POST calls in `2s -> 8s -> 30s` backoff on `429`/`5xx`.
+- **NEVER** commit Teams webhook URLs to Git, nest excessive columns (`>3` breaks mobile width!), or skip `wrap: true` (causes silent text truncation!).
+- **Verify:** Validate JSON via `json.load`, test in **Adaptive Cards Designer**, and inspect rendered card on Desktop + Mobile Teams.
+
+## References & Template
+- [playbook-and-videos.md](./references/playbook-and-videos.md) — Connector EOL migration, card limits, Planner integration & troubleshooting.
+- Starter: [`teams_adaptive_card_v14.json`](../../templates/teams_adaptive_card_v14.json)
