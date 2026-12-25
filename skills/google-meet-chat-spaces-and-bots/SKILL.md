@@ -1,21 +1,22 @@
 ---
 name: google-meet-chat-spaces-and-bots
-description: Google Meet, Chat Spaces, Card v2 webhooks with backoff, and Workspace bot automation.
+description: Google Meet workflows, Chat Spaces, Card v2 webhooks with backoff, built-in Tasks, and Workspace bots.
 ---
 
-# google-meet-chat-spaces-and-bots *(v1.1.0 — Experimental)*
+# google-meet-chat-spaces-and-bots *(v2.0.0 — Production)*
 
-Build reliable **Google Chat Spaces** alerts (**Card v2** JSON), **Google Meet** operational workflows, and **Workspace bot / Apps Script** automations with **exponential backoff**.
+Build reliable **Google Chat Spaces** alerts (**Card v2** JSON), **Google Meet** meeting workflows (PiP, split-window sharing, polls), and **Workspace / Apps Script** automations.
 
 ## When to Use
-- Replacing noisy email alerts with Chat Space cards, wiring Sheets/Docs events to Google Chat, or running structured Meet standups.
+- Replacing noisy email alerts with Chat Space cards, running structured Meet sessions, or connecting Spaces with Drive, Calendar, and Chat Tasks.
+- For **Gemini meeting notes**, route to `teams-meet-ai-copilot-recaps-and-facilitator`; for **Apps Script bots / approval flows**, route to `teams-chat-workflows-webhooks-and-bots`; for **external member governance**, route to `teams-meet-governance-channels-and-webinars`.
 
 ## Hard Engineering & Security Guards
-- **ALWAYS** read `GOOGLE_CHAT_WEBHOOK_URL` from `PropertiesService.getScriptProperties()` (validate `https://chat.googleapis.com/` prefix!), wrap `UrlFetchApp.fetch` in **`2s -> 8s -> 30s` backoff + jitter** on `429`/`5xx`, and escape `<`, `>`, `&` in card text!
-- **ALWAYS** keep card payloads concise (`<= 32 KB` practical target), verify `onClick.openLink.url` starts with `https://`, and audit Space membership (external guests vs org-only!).
-- **NEVER** hardcode webhook URLs or API tokens in `.gs`/`.py`/`.json`, spam a single Space faster than **`~1 req/sec`** sustained, or ignore HTTP `4xx` non-retryable payload errors.
-- **Verify:** Test webhook delivery against a private sandbox Space, trigger a `429` unit check, and inspect Arabic RTL rendering on web + mobile.
+- **ALWAYS** load `GOOGLE_CHAT_WEBHOOK_URL` from `PropertiesService.getScriptProperties()` (validate `https://chat.googleapis.com/` prefix), wrap `UrlFetchApp.fetch` in **`2s -> 8s -> 30s` jittered backoff** on `429`/`5xx`, and escape `&`, `<`, `>` in card text.
+- **ALWAYS** emit **`cardsV2`** (never deprecated v1 `cards`), keep payloads **`<= 32 KB`**, enforce `https://` on `openLink.url`, and use deterministic `threadKey` for incident updates.
+- **NEVER** commit webhook URLs/tokens, exceed **`~1 req/sec`** sustained per Space, or share Meet recordings without checking Drive/Calendar ACLs.
+- **Verify:** Test in a private sandbox Space, confirm `429` retry handling, and check Arabic RTL rendering on web + mobile.
 
-## References & Template
-- [playbook-and-videos.md](./references/playbook-and-videos.md) — Card v2 schema, rate limits, Meet recording/Gemini notes & troubleshooting.
-- Starter: [`google_chat_webhook.gs`](../../templates/google_chat_webhook.gs)
+## References & Templates
+- [playbook-and-videos.md](./references/playbook-and-videos.md)
+- Starters: [`google_chat_webhook.gs`](../../templates/google_chat_webhook.gs) · [`gchat_webhook_card.gs`](../../templates/gchat_webhook_card.gs)

@@ -1,0 +1,156 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "style": "accent",
+      "bleed": true,
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "https://{{BRAND_HOST}}/assets/{{BRAND_LOGO_FILE}}",
+                  "altText": "{{BRAND_NAME}} logo",
+                  "size": "Small",
+                  "style": "Default"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "{{BRAND_NAME}} · [{{SEVERITY_BADGE}}] · {{REQUEST_CATEGORY}}",
+                  "weight": "Bolder",
+                  "size": "Small",
+                  "color": "Accent",
+                  "wrap": true
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "{{DECISION_HEADLINE}}",
+                  "weight": "Bolder",
+                  "size": "Large",
+                  "spacing": "None",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "style": "warning",
+      "spacing": "Small",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "15-Second Action Needed: {{ACTION_REQUIRED_SUMMARY}}",
+          "weight": "Bolder",
+          "color": "Warning",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "SLA: {{ESCALATION_SLA}} · Impact if delayed: {{DELAY_IMPACT}}",
+          "size": "Small",
+          "isSubtle": true,
+          "spacing": "None",
+          "wrap": true
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "{{REQUEST_SUMMARY}}",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Medium",
+      "facts": [
+        {
+          "title": "ID",
+          "value": "{{APPROVAL_ID}}"
+        },
+        {
+          "title": "Requester",
+          "value": "{{REQUESTER_NAME}}"
+        },
+        {
+          "title": "Amount / Scope",
+          "value": "{{AMOUNT_OR_SCOPE}}"
+        },
+        {
+          "title": "Due (UTC)",
+          "value": "{{DUE_DATE_UTC}}"
+        },
+        {
+          "title": "Archive Target",
+          "value": "{{ARCHIVE_DESTINATION}}"
+        }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "reviewer_comment",
+      "label": "Decision Note (Optional)",
+      "placeholder": "Add approval rationale, condition, or rejection reason...",
+      "isMultiline": true,
+      "maxLength": 500,
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Severity styling map (replace Container.style / TextBlock.color): attention=Critical/Blocker · warning=SLA/Pending · good=Approved/Resolved · accent=Standard/Info",
+      "size": "Small",
+      "isSubtle": true,
+      "wrap": true,
+      "spacing": "Small"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Approve",
+      "style": "positive",
+      "tooltip": "Approve this request and archive the decision",
+      "data": {
+        "approval_id": "{{APPROVAL_ID}}",
+        "decision": "approve",
+        "archive_target": "{{ARCHIVE_DESTINATION}}"
+      }
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Reject",
+      "style": "destructive",
+      "tooltip": "Reject this request with optional rationale",
+      "data": {
+        "approval_id": "{{APPROVAL_ID}}",
+        "decision": "reject",
+        "archive_target": "{{ARCHIVE_DESTINATION}}"
+      }
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "View Record",
+      "url": "https://{{PORTAL_HOST}}/approvals/{{APPROVAL_ID}}"
+    }
+  ]
+}

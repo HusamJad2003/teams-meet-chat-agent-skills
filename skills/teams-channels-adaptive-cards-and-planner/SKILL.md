@@ -1,22 +1,23 @@
 ---
 name: teams-channels-adaptive-cards-and-planner
-description: Microsoft Teams channels, Workflows webhooks, Adaptive Cards v1.4, and Planner sync.
+description: Microsoft Teams channels, Adaptive Cards v1.4, Loop meeting notes, channel email, and New Planner task boards.
 ---
 
-# teams-channels-adaptive-cards-and-planner *(v1.1.0 — Experimental)*
+# teams-channels-adaptive-cards-and-planner *(v2.0.0 — Production)*
 
-Design **Microsoft Teams** channel architecture, **Power Automate Workflows** webhooks (replacing retired Office 365 Connectors!), **Adaptive Cards v1.4**, and **New Planner** task boards.
+Build clean **Microsoft Teams** project channels, **Adaptive Cards v1.4** alerts, **Loop** collaborative notes, and **New Planner** task boards backed by SharePoint.
 
 ## When to Use
-- Automated alert cards, approval flows, project channels backed by SharePoint/Planner, or legacy Connector migrations.
+- Organizing project channels, pinning high-signal hubs, configuring channel email intake, or pairing Loop + New Planner.
+- For complex **Workflows/v1.5 approvals/bots**, route to `teams-chat-workflows-webhooks-and-bots`; for **Private/Shared governance & webinars**, route to `teams-meet-governance-channels-and-webinars`.
 
 ## Hard Engineering & Security Guards
-- **ALWAYS** target **Power Automate Workflows** (*Post to a channel when a webhook request is received*) — legacy **Office 365 Incoming Webhooks / Connectors** are **deprecated/retiring**!
-- **ALWAYS** keep Adaptive Card payloads **`<= 28 KB`**, pin schema **`version: "1.4"`** (widest M365 Desktop + Mobile + Web support), set `wrap: true` on `TextBlock` elements, and validate `Action.OpenUrl` links use `https://`.
-- **ALWAYS** audit SharePoint/Files tab permissions before posting sensitive links, and wrap outbound POST calls in `2s -> 8s -> 30s` backoff on `429`/`5xx`.
-- **NEVER** commit Teams webhook URLs to Git, nest excessive columns (`>3` breaks mobile width!), or skip `wrap: true` (causes silent text truncation!).
-- **Verify:** Validate JSON via `json.load`, test in **Adaptive Cards Designer**, and inspect rendered card on Desktop + Mobile Teams.
+- **ALWAYS** target **Power Automate Workflows** (never retired O365 Incoming Webhooks/Connectors).
+- **ALWAYS** keep Adaptive Card JSON **`<= 28 KB`**, pin **`"version": "1.4"`** for broad Desktop/Mobile/Web compatibility, set **`"wrap": true`** on every `TextBlock`, and enforce `https://` on `Action.OpenUrl`.
+- **ALWAYS** prefer `FactSet` over wide `ColumnSet` grids (`>3` columns crush on mobile), audit SharePoint Files tab ACLs before linking, and use `2s -> 8s -> 30s` backoff on `429`/`5xx`.
+- **NEVER** commit webhook URLs to Git, mix automated alert floods into human chat channels, or leave project channels unnamed/unpinned.
+- **Verify:** Validate JSON via `json.load`, preview in **Adaptive Cards Designer**, test Desktop + Mobile Teams rendering (EN + Arabic RTL).
 
 ## References & Template
-- [playbook-and-videos.md](./references/playbook-and-videos.md) — Connector EOL migration, card limits, Planner integration & troubleshooting.
+- [playbook-and-videos.md](./references/playbook-and-videos.md) — Card v1.4 patterns, Planner/Loop recipes, email-to-channel & troubleshooting.
 - Starter: [`teams_adaptive_card_v14.json`](../../templates/teams_adaptive_card_v14.json)

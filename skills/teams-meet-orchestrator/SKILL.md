@@ -1,29 +1,35 @@
 ---
 name: teams-meet-orchestrator
-description: Router and 6-Dim Discovery Gate for Microsoft Teams and Google Meet / Chat Spaces.
+description: Router, 5-question Signal Craft Gate, and brand-first 15-second decision governance for Teams, Meet, and Chat.
 ---
 
-# teams-meet-orchestrator *(v1.1.0 — Experimental)*
+# teams-meet-orchestrator *(v2.1.0 — Production)*
 
-Intake, webhook safety governance, and routing hub for **Microsoft Teams (Channels / Planner / Adaptive Cards / Workflows)** and **Google Meet & Chat Spaces (Card v2 / Bots)**.
+Branded **15-second decision** intake, signal-to-noise governance, and routing hub for **Microsoft Teams**, **Google Meet**, and **Google Chat Spaces**.
 
-> **12-Repo Index:** [`OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
+> **Docs:** [`DOCXNOTEBOOK_DISTILLED_PLAYBOOK.md`](../../docs/DOCXNOTEBOOK_DISTILLED_PLAYBOOK.md) · [`OFFICE_ECOSYSTEM_INDEX.md`](../../docs/guides/OFFICE_ECOSYSTEM_INDEX.md)
 
-## STOP & ASK — 6-Dimension Discovery Gate
-STOP before authoring cards, bots, or webhook scripts. Confirm in one concise message (skip ONLY on *"use defaults"*):
-1. **Platform:** Microsoft Teams (Power Automate Workflows), Google Chat/Meet, or Dual-Platform?
-2. **Channel & ACL Scope:** Public org Space, private project Channel, or external Guest participants?
-3. **Notification Type:** One-way alert card, interactive approval/action card, or Planner/Tasks sync?
-4. **Rate & Payload Budget:** Events/min (Teams `~28 KB` card cap; Chat `1 req/sec` Space bursts) & dedupe need?
-5. **Language & RTL:** EN LTR, Arabic RTL text blocks, or bilingual alert labels?
-6. **Secret Storage:** Where will webhook URLs / bot tokens live (env var, Key Vault, `ScriptProperties` — never in Git!)?
+## STOP & ASK — 5 High-Impact Collaboration & Signal Questions
+Ask before authoring cards, workflows, recaps, or bots (skip ONLY on *"use defaults"*):
+1. **15-Second Human Action:** Approve, Escalate, Triage, or Executive Recap?
+2. **Signal-to-Noise & SLA:** Who gets paged vs. silent log, and what dedupe window applies?
+3. **Brand & Severity Grammar:** Logo URL/palette + severity mapping (`attention`/`warning`/`good`/`accent`) for cards, webinars, or recaps?
+4. **Trust Boundary & ACL:** Internal-only channel/Space or external guests / shared channels?
+5. **Decision-to-Archive Flow:** Where do outcomes land (Planner, Jira, SharePoint, Drive)?
+*Auto-Inference:* If omitted, default to internal-only, 15-min dedupe digest, `accent`/`warning` badges, Planner/SharePoint archive, and secret-free placeholders.
 
-## Routing & Core Guards
-- **Teams Channels / Adaptive Cards / Workflows / Planner** -> `teams-channels-adaptive-cards-and-planner`.
-- **Google Meet / Chat Spaces / Card v2 / Bots** -> `google-meet-chat-spaces-and-bots`.
-- **ALWAYS** wrap HTTP webhooks in `2s -> 8s -> 30s` backoff on `429`/`5xx`, keep webhook URLs out of code, and validate JSON schema before posting.
-- **Verify:** Post 1 dry-run test card to a sandbox Channel/Space; check mobile wrapping, button URLs, and ACL access.
+## Anti-Notification-Spam Craft Gate
+- One card = **one clear decision** (headline + SLA + `<= 6` compact `FactSet` rows + CTA).
+- Mute noisy bot channels by default; batch bursts into digests (`<= 1 msg/sec` in Chat); thread updates via `threadKey`.
 
-## References & Templates
-- [playbook-and-videos.md](./references/playbook-and-videos.md) — Parity, limits, Connectors deprecation & verified videos.
-- Starters: [`teams_adaptive_card_v14.json`](../../templates/teams_adaptive_card_v14.json) · [`google_chat_webhook.gs`](../../templates/google_chat_webhook.gs)
+## Routing (`6` Skills)
+- Channels, Card `v1.4` & Planner -> `teams-channels-adaptive-cards-and-planner`
+- Meet, Chat Spaces & `cardsV2` -> `google-meet-chat-spaces-and-bots`
+- Copilot, Recap, Facilitator & Gemini -> `teams-meet-ai-copilot-recaps-and-facilitator`
+- Workflows, `v1.5` Approvals & Bots -> `teams-chat-workflows-webhooks-and-bots`
+- Governance, Webinars & Breakouts -> `teams-meet-governance-channels-and-webinars`
+
+## Universal Guards & Starters
+- Power Automate Workflows (not retired O365 Connectors); Chat `cardsV2`; `2s -> 8s -> 30s` jittered backoff; secrets in Key Vault/`ScriptProperties`.
+- Ref: [playbook-and-videos.md](./references/playbook-and-videos.md) (Context Adaptation Matrix & Parity)
+- Starters: [`v1.4`](../../templates/teams_adaptive_card_v14.json) · [`v1.5`](../../templates/teams_adaptive_card_approval.json) · [`gchat-base`](../../templates/google_chat_webhook.gs) · [`gchat-v2.1`](../../templates/gchat_webhook_card.gs)
